@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0f1e">
+<title>수 쪼개기 공방</title>
+<!-- meta:v2 -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="정필 수심명">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="수 쪼개기 공방">
+<meta property="og:description" content="Mathe 11 부록 — 자연수를 합으로 쪼개는 방법의 수(분할수) 계산과 하디·라마누잔 어림 공식 비교, 두 세제곱의 합이 두 가지인 택시 수 찾기">
+<meta property="og:url" content="https://woojuntaek-lgtm.github.io/number-split/">
+<meta name="twitter:card" content="summary">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="수 쪼개기 공방">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0f1e'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23ffd166' font-family='sans-serif' font-weight='700'%3E%EC%88%98%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Mathe 11 부록 — 자연수를 합으로 쪼개는 방법의 수(분할수) 계산과 하디·라마누잔 어림 공식 비교, 두 세제곱의 합이 두 가지인 택시 수 찾기">
+<style>:root{--bg:#0b0f1e;--card:#131a30;--card2:#1b2442;--fg:#eef2ff;--mut:#a4b0cf;--line:#2b3760;--am:#ffd166;--ok:#5fcf8f;--bad:#ff7a6a;--sky:#8fc3ff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;line-height:1.6}
+[hidden]{display:none!important}
+.wrap{max-width:560px;margin:0 auto;padding:12px 14px 40px}
+h1{font-size:22px;margin:8px 0 2px}.sub{color:var(--mut);font-size:13.5px;margin:0 0 12px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:5}
+.tabs button{background:var(--card);color:var(--mut);border:1px solid var(--line);border-radius:12px;padding:9px 2px;font-size:13px;font-weight:700}
+.tabs button.on{background:var(--am);color:#1b1404;border-color:var(--am)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0}
+.card h2{font-size:17px;margin:0 0 6px}.card p{margin:6px 0;font-size:14.5px}
+.mut{color:var(--mut);font-size:13px}
+.btn{display:inline-block;background:var(--am);color:#1b1404;border:0;border-radius:12px;padding:10px 15px;font-size:15px;font-weight:800;margin:4px 4px 4px 0}
+.btn.ghost{background:var(--card2);color:var(--fg);border:1px solid var(--line)}
+.btn:disabled{opacity:.45}
+canvas{width:100%;display:block;border-radius:12px;background:#090d1a;touch-action:manipulation}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+input[type=range]{width:100%;accent-color:var(--am)}
+input[type=number],select{background:var(--card2);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:8px;font-size:15px;max-width:100%}
+.res{background:var(--card2);border-radius:12px;padding:10px 12px;margin-top:10px;font-size:14.5px}
+.tl{border-left:2px solid var(--am);margin:8px 0 0 6px;padding-left:14px}.tl div{margin:0 0 10px;font-size:14px}.tl b{color:var(--am)}
+label.ck{display:flex;gap:10px;align-items:flex-start;background:var(--card2);border-radius:12px;padding:10px;margin:6px 0;font-size:14.5px}
+label.ck input{width:20px;height:20px;margin-top:3px;accent-color:var(--am);flex:none}
+.opt{display:block;width:100%;text-align:left;background:var(--card2);color:var(--fg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:6px 0;font-size:14.5px}
+.opt.ok{border-color:var(--ok);background:rgba(95,207,143,.15)}.opt.no{border-color:var(--bad);background:rgba(255,122,106,.12)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}td,th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left}
+.note{font-size:12.5px;color:var(--mut);border-top:1px dashed var(--line);margin-top:10px;padding-top:8px}
+.big{font-size:26px;font-weight:800}
+.foot{text-align:center;font-size:12px;color:#8a8a8a;margin:18px 0 calc(24px + env(safe-area-inset-bottom))}.foot a{color:inherit}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>수 쪼개기 공방</h1>
+<p class="sub">Mathe 11 라마누잔과 하디 부록 · 정필 수심명</p>
+<div class="tabs"><button class="on" data-t="t1">① 쪼개기</button><button data-t="t2">② 택시 수</button><button data-t="t3">③ 연표</button></div>
+<section id="t1"><div class="card"><h2>4는 다섯 가지로</h2><p>쪼갤 수 <b id="nv"></b></p><input type="range" id="n" min="1" max="200" value="4"><div class="res" id="pr"></div><div id="pl" class="mut" style="margin-top:8px"></div></div></section><section id="t2" hidden><div class="card"><h2>1729는 재미없는 수?</h2><p>두 세제곱의 합으로 <b>두 가지</b> 방법으로 나타낼 수 있는 수를 작은 것부터 찾습니다.</p><div class="row"><button class="btn" id="tf">찾기</button></div><div class="res" id="tr"></div></div></section><section id="t3" hidden><div class="card"><div class="tl"><div><b>1887년</b> · 인도 남부에서 태어남.</div><div><b>16세 무렵</b> · 공식 약 5,000개가 담긴 낡은 수험서.</div><div><b>1913년 1월</b> · 하디에게 9쪽 편지.</div><div><b>1914년</b> · 케임브리지 도착.</div><div><b>1918년</b> · 왕립학회 회원, 인도인 최초 트리니티 칼리지 펠로.</div><div><b>1920년</b> · 서른두 살에 세상을 떠남, 남은 노트는 지금도 연구 중.</div></div></div></section>
+<p class="note">배움을 돕는 무료 앱입니다. 그림은 원리를 보여 주는 개념도이며, 숫자는 직접 계산한 값입니다.</p>
+<div class="foot">정필 수심명 · <a href="https://blog.naver.com/omyman" target="_blank" rel="noopener">블로그</a> · 성찰과 배움을 돕는 무료 앱</div>
+</div>
+<script>
+(function(){"use strict";
+var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+var touched=false;document.addEventListener("pointerdown",function(){touched=true},{once:true});
+function buzz(ms){try{if(touched&&navigator.vibrate)navigator.vibrate(ms)}catch(e){}}
+$$("canvas").forEach(function(cv){cv.dataset.h=(cv.height/cv.width).toFixed(4)});
+function fit(cv){if(typeof cv==="string")cv=$(cv);var r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1,w=Math.max(10,r.width);cv.width=Math.round(w*d);cv.height=Math.round(w*cv.dataset.h*d);var c=cv.getContext("2d");c.setTransform(d,0,0,d,0,0);return{c:c,w:w,h:w*cv.dataset.h}}
+function rr(c,x,y,w,h,r){r=Math.min(r,Math.abs(w)/2,Math.abs(h)/2);c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+var CUR="t1",DRAW={};
+$$(".tabs button").forEach(function(b){b.addEventListener("click",function(){$$(".tabs button").forEach(function(x){x.classList.toggle("on",x===b)});$$("section").forEach(function(s){s.hidden=s.id!==b.dataset.t});CUR=b.dataset.t;if(DRAW[CUR])DRAW[CUR]();window.scrollTo(0,0)})});
+window.addEventListener("resize",function(){if(DRAW[CUR])DRAW[CUR]()});
+function quiz(box,items){var el=$(box);items.forEach(function(q,qi){var d=document.createElement("div");d.className="card";d.innerHTML="<p><b>Q"+(qi+1)+". "+q.q+"</b></p>";q.o.forEach(function(o,i){var b=document.createElement("button");b.className="opt";b.textContent=o;b.addEventListener("click",function(){d.querySelectorAll(".opt").forEach(function(x,j){x.disabled=true;if(j===q.a)x.classList.add("ok")});if(i!==q.a)b.classList.add("no");buzz(i===q.a?20:60);var e=document.createElement("p");e.className="mut";e.innerHTML=(i===q.a?"정답! ":"아쉬워요. ")+q.e;d.appendChild(e)});d.appendChild(b)});el.appendChild(d)})}
+
+
+var P=[1];for(var i=1;i<=200;i++)P.push(0);(function(){var p=[];for(var k=0;k<=200;k++)p.push(BigInt(0));p[0]=BigInt(1);for(var m=1;m<=200;m++)for(var k=m;k<=200;k++)p[k]+=p[k-m];P=p})();
+function parts(n,max,pre,out){if(out.length>=60)return;if(n===0){out.push(pre.join("+"));return}for(var k=Math.min(n,max);k>=1;k--)parts(n-k,k,pre.concat([k]),out)}
+function dp(){var n=+$("#n").value;$("#nv").textContent=n;var ex=P[n],hr=Math.exp(Math.PI*Math.sqrt(2*n/3))/(4*n*Math.sqrt(3));
+ $("#pr").innerHTML="방법의 수 p("+n+") = <b>"+ex.toLocaleString()+"</b><br>하디·라마누잔 어림 "+(hr>1e6?hr.toExponential(3).replace("e+"," × 10^"):Math.round(hr).toLocaleString())+" (비율 "+(hr/Number(ex)).toFixed(3)+")<br><span class='mut'>n이 커질수록 어림이 정확해집니다(점근식).</span>";
+ if(n<=10){var o=[];parts(n,n,[],o);$("#pl").textContent=o.join("   ")}else $("#pl").textContent="10 이하일 때 모든 방법을 보여 줍니다."}
+$("#n").oninput=dp;DRAW.t1=dp;
+$("#tf").onclick=function(){var m={},res=[];for(var a=1;a<60;a++)for(var b=a;b<60;b++){var s=a*a*a+b*b*b;(m[s]=m[s]||[]).push(a+"³+"+b+"³")}Object.keys(m).map(Number).sort(function(x,y){return x-y}).forEach(function(k){if(m[k].length>=2&&res.length<5)res.push("<b>"+k.toLocaleString()+"</b> = "+m[k].join(" = "))});$("#tr").innerHTML=res.join("<br>")+"<br><span class='mut'>가장 작은 수가 1729 = 1³+12³ = 9³+10³. 라마누잔이 병상에서 바로 알아본 수입니다.</span>"};
+
+if(DRAW.t1)DRAW.t1();
+})();
+</script>
+</body>
+</html>
